@@ -15,10 +15,17 @@ spring:
     show-sql: false
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
 
 veridian:
   settlement:
     cycle: T_PLUS_ZERO # Real-time atomic clearing
+    lock:
+      wait-time-ms: ${SETTLEMENT_LOCK_WAIT_TIME_MS:10000}
+      lease-time-ms: ${SETTLEMENT_LOCK_LEASE_TIME_MS:60000}
 
 management:
   endpoints:
